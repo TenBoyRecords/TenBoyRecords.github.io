@@ -491,6 +491,11 @@
       a.follow-card:hover { transform: translateY(-4px); border-color: var(--cyan); box-shadow: 0 0 26px rgba(0, 212, 255, 0.3), 0 14px 30px rgba(0, 0, 0, 0.45); }
       .follow-card .plat { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.06em; color: var(--cyan); }
       .follow-card .handle { color: var(--muted); font-size: 0.97rem; }
+      .art-grid { display: grid; gap: 0.9rem; }
+      @media (min-width: 700px) { .art-grid { grid-template-columns: repeat(3, 1fr); } }
+      .art-card { margin: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--glass); }
+      .art-card img { width: 100%; height: auto; display: block; }
+      .art-card figcaption { padding: 0.7rem 0.9rem; font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.06em; color: var(--cyan); text-align: center; }
 
       /* ---------- FOOTER ---------- */
       footer { border-top: 1px solid var(--line-soft); background: rgba(4, 4, 12, 0.9); padding: 3rem 1.1rem 2.4rem; text-align: center; position: relative; }
@@ -689,7 +694,7 @@
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#radio">Radio</a></li>
         <li><a href="#buy">Buy</a></li>
-        <li><a href="#follow">Follow</a></li>
+        <li><a href="#artwork">Artwork</a></li>
       </ul>
     </nav>
 
@@ -898,30 +903,14 @@
       </div>
     </section>
 
-    <!-- ============ FOLLOW ============ -->
-    <section class="section" id="follow">
+    <!-- ============ MUSIC ART ============ -->
+    <section class="section" id="artwork">
       <div class="section-head reveal">
-        <h2><span class="neon-text">FOLLOW THE MOVEMENT</span></h2>
-        <p>Same black-and-gold look on every platform — and every post leads right back here, to the music.</p>
+        <h2><span class="neon-text">THE MUSIC ART</span></h2>
+        <p>Piano, violin and gold — the sound behind the records.</p>
         <div class="rule"></div>
       </div>
-      <div class="follow-grid">
-        <a class="follow-card reveal" href="https://www.instagram.com/tommy_geez3" target="_blank" rel="noopener">
-          <span class="plat">Instagram</span><span class="handle">@tommy_geez3</span>
-        </a>
-        <a class="follow-card reveal" href="https://www.instagram.com/tommygdoubleg10" target="_blank" rel="noopener">
-          <span class="plat">Instagram</span><span class="handle">@tommygdoubleg10</span>
-        </a>
-        <a class="follow-card reveal" href="https://www.youtube.com/@tenboytv" target="_blank" rel="noopener">
-          <span class="plat">YouTube</span><span class="handle">@tenboytv</span>
-        </a>
-        <div class="follow-card reveal">
-          <span class="plat">Facebook</span><span class="handle">Tommytru3</span>
-        </div>
-        <div class="follow-card reveal">
-          <span class="plat">TikTok &amp; X</span><span class="handle">Tommy G Double G</span>
-        </div>
-      </div>
+      <figure class="art-card reveal"><img src="music-art.jpg" alt="A black and gold grand piano with a violin resting on it" loading="lazy" /><figcaption>Piano &amp; Violin — The Sound of Ten Boy Records</figcaption></figure>
     </section>
 
     <!-- ============ FOOTER ============ -->
@@ -932,9 +921,6 @@
         <a class="chip" href="https://open.spotify.com/album/4ZeXsv3jr1qiOINm6al1lr" target="_blank" rel="noopener"><b>Spotify</b> Ten Boy — the album</a>
         <a class="chip" href="https://open.spotify.com/track/2jfw0F4lBHQXplH1xA5qWD" target="_blank" rel="noopener"><b>Single</b> Ten Boy From Brooklyn</a>
         <a class="chip" href="https://music.amazon.ca/albums/B0HMNC27TD" target="_blank" rel="noopener"><b>Amazon Music</b> Buy the album</a>
-        <span class="chip"><b>Instagram</b> @tommy_geez3 &middot; @tommygdoubleg10</span>
-        <span class="chip"><b>Facebook</b> Tommytru3</span>
-        <span class="chip"><b>YouTube</b> @tenboytv</span>
       </div>
       <p class="fineprint">&copy; 2026 Ten Boy Records &middot; Tommy G Double G &middot; Brooklyn &middot; Family &middot; Loyalty</p>
     </footer>
