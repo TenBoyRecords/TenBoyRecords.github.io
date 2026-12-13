@@ -526,7 +526,7 @@
          Each theme below only re-colors the accent variables + banner +
          background glow; layout and content never change. No holiday =
          no attribute = the standard futuristic theme above. */
-      html[data-holiday="christmas"]    { --blue:#e02b2b; --cyan:#ff7a5c; --purple:#1f9d63; --violet:#147a4a; --magenta:#f3d67b; --line:rgba(224,43,43,0.38); --line-soft:rgba(31,157,99,0.20); --line-purple:rgba(243,214,123,0.35); }
+      html[data-holiday="christmas"]    { --blue:#d4af37; --cyan:#ffe9a3; --purple:#f2c94c; --violet:#c9962e; --magenta:#f3d67b; --line:rgba(212,175,55,0.42); --line-soft:rgba(242,201,76,0.20); --line-purple:rgba(243,214,123,0.35); }
       html[data-holiday="newyear"]      { --blue:#d4af37; --cyan:#ffe9a3; --purple:#c0c0cc; --violet:#9a9aad; --magenta:#fff3c4; --line:rgba(212,175,55,0.42); --line-soft:rgba(192,192,204,0.20); --line-purple:rgba(212,175,55,0.35); }
       html[data-holiday="valentine"]    { --blue:#e91e63; --cyan:#ff6b9d; --purple:#c2185b; --violet:#ad1457; --magenta:#ff8fab; --line:rgba(233,30,99,0.38); --line-soft:rgba(255,107,157,0.18); --line-purple:rgba(194,24,91,0.35); }
       html[data-holiday="stpatrick"]    { --blue:#1db954; --cyan:#4ade80; --purple:#d4af37; --violet:#15803d; --magenta:#f3d67b; --line:rgba(29,185,84,0.38); --line-soft:rgba(74,222,128,0.18); --line-purple:rgba(212,175,55,0.35); }
@@ -537,7 +537,7 @@
       html[data-holiday="veterans"]     { --blue:#3c78d8; --cyan:#7db4ff; --purple:#c1272d; --violet:#8f1d22; --magenta:#e8eefc; --line:rgba(60,120,216,0.40); --line-soft:rgba(193,39,45,0.20); --line-purple:rgba(232,238,252,0.30); }
       html[data-holiday="thanksgiving"] { --blue:#e67e22; --cyan:#ffb347; --purple:#8b5a2b; --violet:#6f4518; --magenta:#d4a017; --line:rgba(230,126,34,0.40); --line-soft:rgba(139,90,43,0.24); --line-purple:rgba(212,160,23,0.35); }
 
-      html[data-holiday="christmas"] .bg-pulse    { background: radial-gradient(70% 46% at 50% 42%, rgba(224,43,43,0.20), rgba(31,157,99,0.10) 55%, transparent 75%); }
+      html[data-holiday="christmas"] .bg-pulse    { background: radial-gradient(70% 46% at 50% 42%, rgba(212,175,55,0.20), rgba(242,201,76,0.10) 55%, transparent 75%); }
       html[data-holiday="newyear"] .bg-pulse      { background: radial-gradient(70% 46% at 50% 42%, rgba(212,175,55,0.20), rgba(192,192,204,0.10) 55%, transparent 75%); }
       html[data-holiday="valentine"] .bg-pulse    { background: radial-gradient(70% 46% at 50% 42%, rgba(233,30,99,0.20), rgba(194,24,91,0.10) 55%, transparent 75%); }
       html[data-holiday="stpatrick"] .bg-pulse    { background: radial-gradient(70% 46% at 50% 42%, rgba(29,185,84,0.20), rgba(212,175,55,0.10) 55%, transparent 75%); }
@@ -559,7 +559,20 @@
         color: #ffffff; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
       }
       #holiday-banner .hb-orn { color: #ffe9a3; margin: 0 0.55em; text-shadow: 0 0 12px rgba(255, 233, 163, 0.9); }
-      html[data-holiday="christmas"] #holiday-banner    { background: linear-gradient(90deg, rgba(153,27,27,0.92), rgba(20,83,45,0.92) 50%, rgba(153,27,27,0.92)); border-bottom: 1px solid rgba(243,214,123,0.65); box-shadow: 0 8px 30px rgba(224,43,43,0.25); }
+      html[data-holiday="christmas"] #holiday-banner    { background: linear-gradient(90deg, rgba(120,96,20,0.92), rgba(146,114,28,0.92) 50%, rgba(120,96,20,0.92)); border-bottom: 1px solid rgba(255,233,163,0.7); box-shadow: 0 8px 30px rgba(212,175,55,0.28); }
+      /* Christmas lights — one warm gold strand under the label bar, Christmas only */
+      #holiday-lights { display: none; }
+      html[data-holiday="christmas"] #holiday-lights {
+        display: block; position: relative; z-index: 55; height: 24px; pointer-events: none;
+        background:
+          radial-gradient(circle at 12px 13px, #fff3c4 0 2.5px, #f2c94c 4.5px, rgba(242,201,76,0.45) 7px, rgba(242,201,76,0) 10px),
+          linear-gradient(rgba(242,201,76,0.35), rgba(242,201,76,0.35));
+        background-size: 46px 24px, 100% 1px;
+        background-position: 0 0, 0 5px;
+        background-repeat: repeat-x, no-repeat;
+        animation: holiday-twinkle 2.6s ease-in-out infinite alternate;
+      }
+      @keyframes holiday-twinkle { from { opacity: 0.82; } to { opacity: 1; } }
       html[data-holiday="newyear"] #holiday-banner      { background: linear-gradient(90deg, rgba(120,96,20,0.92), rgba(70,70,84,0.92) 50%, rgba(120,96,20,0.92)); border-bottom: 1px solid rgba(255,233,163,0.7); box-shadow: 0 8px 30px rgba(212,175,55,0.28); }
       html[data-holiday="valentine"] #holiday-banner    { background: linear-gradient(90deg, rgba(136,14,79,0.92), rgba(194,24,91,0.92) 50%, rgba(136,14,79,0.92)); border-bottom: 1px solid rgba(255,143,171,0.65); box-shadow: 0 8px 30px rgba(233,30,99,0.28); }
       html[data-holiday="stpatrick"] #holiday-banner    { background: linear-gradient(90deg, rgba(20,83,45,0.92), rgba(21,128,61,0.92) 50%, rgba(120,96,20,0.92)); border-bottom: 1px solid rgba(243,214,123,0.65); box-shadow: 0 8px 30px rgba(29,185,84,0.28); }
@@ -659,6 +672,9 @@
       <p class="label-name"><span class="gold-text">TEN BOY RECORDS</span></p>
       <div class="label-rule" aria-hidden="true"></div>
     </div>
+
+    <!-- ============ CHRISTMAS LIGHTS — warm gold strand, Christmas season only ============ -->
+    <div id="holiday-lights" aria-hidden="true"></div>
 
     <!-- ============ HOLIDAY BANNER — shown only in season, filled automatically by date ============ -->
     <div id="holiday-banner" role="note" hidden><span class="hb-orn" aria-hidden="true">&#10022;</span><span id="holiday-banner-text"></span><span class="hb-orn" aria-hidden="true">&#10022;</span></div>
