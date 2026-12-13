@@ -9,404 +9,529 @@
     <meta name="description" content="Tommy G Double G — the album Ten Boy. Brooklyn. Family. Loyalty. Stream it, watch the films, buy the album." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
       :root {
-        --black: #070605;
-        --coal: #0e0c09;
-        --panel: #14110b;
-        --panel-2: #1a160e;
-        --line: rgba(212, 175, 55, 0.28);
-        --line-soft: rgba(212, 175, 55, 0.14);
+        --black: #030309;
+        --deep: #06060f;
+        --void: #0a0a1a;
+        --glass: rgba(16, 18, 38, 0.62);
+        --glass-2: rgba(10, 12, 28, 0.78);
+        --line: rgba(0, 212, 255, 0.30);
+        --line-soft: rgba(0, 212, 255, 0.14);
+        --line-purple: rgba(168, 85, 247, 0.32);
+        --blue: #00d4ff;
+        --cyan: #5ff2ff;
+        --purple: #a855f7;
+        --violet: #7c3aed;
+        --magenta: #e879f9;
         --gold: #d4af37;
         --gold-bright: #f3d67b;
         --gold-deep: #9a7b1e;
-        --cream: #f5ecd7;
-        --muted: #b8ab8d;
-        --radius: 14px;
+        --text: #eaf6ff;
+        --muted: #9db4cc;
+        --radius: 16px;
+        --pulse: 0;
       }
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
       body {
         margin: 0;
-        background: var(--black);
-        color: var(--cream);
-        font-family: "Barlow", system-ui, sans-serif;
-        font-size: 17px;
+        background:
+          radial-gradient(110% 50% at 50% -5%, rgba(124, 58, 237, 0.20), transparent 60%),
+          radial-gradient(90% 45% at 85% 30%, rgba(0, 212, 255, 0.10), transparent 60%),
+          radial-gradient(90% 45% at 10% 65%, rgba(168, 85, 247, 0.10), transparent 60%),
+          linear-gradient(180deg, var(--deep), var(--black) 40%, var(--black));
+        background-color: var(--black);
+        color: var(--text);
+        font-family: "Rajdhani", system-ui, sans-serif;
+        font-size: 18px;
         line-height: 1.55;
         overflow-x: hidden;
       }
       img { max-width: 100%; display: block; }
-      a { color: var(--gold-bright); }
+      a { color: var(--cyan); }
+      section { scroll-margin-top: 92px; }
 
+      /* ---------- ANIMATED BACKGROUND ---------- */
+      #bg-canvas { position: fixed; top: 0; left: 0; z-index: -4; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; display: block; }
+      .bg-fx { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; max-width: 100vw; z-index: -3; overflow: hidden; overflow: clip; pointer-events: none; }
+      .bg-grid {
+        position: absolute; inset: -60px;
+        background:
+          repeating-linear-gradient(0deg, rgba(0, 212, 255, 0.05) 0 1px, transparent 1px 64px),
+          repeating-linear-gradient(90deg, rgba(0, 212, 255, 0.05) 0 1px, transparent 1px 64px);
+        animation: gridDrift 26s linear infinite;
+      }
+      @keyframes gridDrift { to { transform: translate(64px, 64px); } }
+      .beam {
+        position: absolute; width: 75vmax; height: 75vmax; border-radius: 50%;
+        background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 212, 255, 0.07) 24deg, transparent 60deg, rgba(168, 85, 247, 0.06) 130deg, transparent 180deg, rgba(0, 212, 255, 0.05) 260deg, transparent 320deg);
+        animation: beamSpin 46s linear infinite;
+      }
+      .beam-a { top: -38vmax; left: -22vmax; }
+      .beam-b { bottom: -42vmax; right: -26vmax; animation-direction: reverse; animation-duration: 58s; }
+      @keyframes beamSpin { to { transform: rotate(360deg); } }
+      .bg-pulse {
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; max-width: 100vw; z-index: -2; pointer-events: none; overflow: clip;
+        background: radial-gradient(70% 46% at 50% 42%, rgba(0, 212, 255, 0.20), rgba(168, 85, 247, 0.10) 55%, transparent 75%);
+        opacity: calc(0.14 + var(--pulse) * 0.75);
+        transition: opacity 0.12s linear;
+      }
+
+      /* ---------- LOADER ---------- */
+      #loader {
+        position: fixed; inset: 0; z-index: 50;
+        background: radial-gradient(80% 60% at 50% 40%, #0b0b22, var(--black) 75%);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.3rem;
+        animation: loaderHide 0.6s ease 1.9s forwards;
+      }
+      #loader .loader-word {
+        font-family: "Orbitron", sans-serif; font-weight: 900; letter-spacing: 0.3em; text-indent: 0.3em;
+        font-size: clamp(1.6rem, 7vw, 3rem); color: var(--text);
+        text-shadow: 0 0 24px rgba(0, 212, 255, 0.8), 0 0 60px rgba(168, 85, 247, 0.5);
+        animation: loaderGlow 1.2s ease-in-out infinite alternate;
+      }
+      @keyframes loaderGlow { from { opacity: 0.75; } to { opacity: 1; } }
+      #loader .loader-bar { width: min(300px, 70vw); height: 3px; background: rgba(0, 212, 255, 0.15); border-radius: 99px; overflow: hidden; }
+      #loader .loader-bar i { display: block; height: 100%; width: 0; border-radius: 99px;
+        background: linear-gradient(90deg, var(--blue), var(--purple), var(--magenta));
+        box-shadow: 0 0 14px rgba(0, 212, 255, 0.8); animation: loaderFill 1.5s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+      @keyframes loaderFill { to { width: 100%; } }
+      #loader .loader-sub { font-family: "Orbitron", sans-serif; font-size: 0.72rem; letter-spacing: 0.5em; text-indent: 0.5em; color: var(--muted); text-transform: uppercase; }
+      @keyframes loaderHide { to { opacity: 0; visibility: hidden; } }
+      #loader.done { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0.5s; }
+
+      /* ---------- TEXT FX ---------- */
       .gold-text {
         background: linear-gradient(100deg, #8a6a1c 0%, var(--gold) 28%, #ffe9a3 50%, var(--gold) 72%, #8a6a1c 100%);
         background-size: 200% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+        -webkit-background-clip: text; background-clip: text; color: transparent;
         animation: shine 7s linear infinite;
       }
       @keyframes shine { to { background-position: -200% 0; } }
-
-      h1, h2, .display { font-family: "Cinzel", serif; }
-      h2 {
-        font-size: clamp(1.7rem, 5.5vw, 2.9rem);
-        font-weight: 900;
-        letter-spacing: 0.04em;
-        margin: 0 0 0.35em;
-        line-height: 1.08;
+      .neon-text {
+        background: linear-gradient(92deg, var(--cyan) 0%, var(--blue) 30%, var(--purple) 68%, var(--magenta) 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 0 18px rgba(0, 212, 255, 0.35));
       }
-      .section { padding: clamp(3rem, 8vw, 5.5rem) clamp(1.1rem, 5vw, 3rem); max-width: 1180px; margin: 0 auto; }
-      .section-head { text-align: center; margin-bottom: 2.2rem; }
-      .section-head p { color: var(--muted); max-width: 560px; margin: 0 auto; }
-      .rule { width: 120px; height: 2px; margin: 0.9rem auto 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+      .chrome-text {
+        background: linear-gradient(180deg, #ffffff 0%, #d9ecff 26%, #7fb8d9 48%, #eaf7ff 54%, #93a9c4 78%, #f4fbff 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 0 26px rgba(0, 212, 255, 0.45)) drop-shadow(0 4px 30px rgba(124, 58, 237, 0.35));
+      }
 
-      /* ---------- LABEL BAR (top-most) ---------- */
+      h1, h2, .display { font-family: "Orbitron", sans-serif; }
+      h2 {
+        font-size: clamp(1.55rem, 5.2vw, 2.6rem);
+        font-weight: 800; letter-spacing: 0.06em;
+        margin: 0 0 0.35em; line-height: 1.12; text-transform: uppercase;
+      }
+      .section { padding: clamp(3rem, 8vw, 5.5rem) clamp(1.1rem, 5vw, 3rem); max-width: 1180px; margin: 0 auto; position: relative; }
+      .section-head { text-align: center; margin-bottom: 2.2rem; }
+      .section-head p { color: var(--muted); max-width: 560px; margin: 0 auto; font-size: 1.08rem; }
+      .rule { width: 150px; height: 2px; margin: 0.9rem auto 0; border-radius: 99px;
+        background: linear-gradient(90deg, transparent, var(--blue), var(--purple), transparent);
+        box-shadow: 0 0 12px rgba(0, 212, 255, 0.6); }
+
+      .glass {
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+        background-color: var(--glass);
+        border: 1px solid var(--line-soft);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-radius: var(--radius);
+      }
+
+      /* ---------- LABEL BAR (top-most, black & gold — never moves) ---------- */
       .label-bar {
-        position: relative;
-        z-index: 10;
-        background: var(--black);
-        border-bottom: 1px solid var(--line);
+        position: relative; z-index: 60;
+        background: #070605;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.28);
         text-align: center;
         padding: 0.85rem 1rem 0.8rem;
       }
       .label-bar .label-name {
-        font-family: "Cinzel", serif;
-        font-weight: 900;
+        font-family: "Cinzel", serif; font-weight: 900;
         font-size: clamp(1.15rem, 4.2vw, 1.6rem);
-        letter-spacing: 0.34em;
-        text-indent: 0.34em;
-        line-height: 1.15;
-        margin: 0;
+        letter-spacing: 0.34em; text-indent: 0.34em;
+        line-height: 1.15; margin: 0;
       }
       .label-bar .label-rule {
-        width: min(340px, 70%);
-        height: 1px;
-        margin: 0.55rem auto 0;
+        width: min(340px, 70%); height: 1px; margin: 0.55rem auto 0;
         background: linear-gradient(90deg, transparent, var(--gold), transparent);
       }
 
-      /* ---------- HERO ---------- */
-      .hero {
-        position: relative;
-        min-height: 100svh;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        overflow: hidden;
-        isolation: isolate;
+      /* ---------- NAV ---------- */
+      .main-nav {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(4, 4, 14, 0.72);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line-soft);
+        box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
       }
-      .hero-bg {
-        position: absolute; inset: 0; z-index: -2;
-        background:
-          radial-gradient(90% 55% at 50% 0%, rgba(212,175,55,0.13), transparent 60%),
-          radial-gradient(120% 60% at 50% 108%, rgba(212,175,55,0.16), transparent 60%),
-          linear-gradient(180deg, #0d0a06 0%, var(--black) 55%, #0a0805 100%);
+      .main-nav ul {
+        list-style: none; margin: 0 auto; padding: 0.45rem 0.8rem; max-width: 1180px;
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 0.4rem;
       }
-      .hero-shade {
-        position: absolute; inset: 0; z-index: -1;
-        background:
-          linear-gradient(180deg, rgba(7,6,5,0.92) 0%, rgba(7,6,5,0.82) 26%, rgba(7,6,5,0.55) 52%, rgba(7,6,5,0.66) 78%, var(--black) 100%);
+      .main-nav a {
+        display: inline-flex; align-items: center; min-height: 40px; padding: 0.35rem 0.85rem;
+        font-family: "Orbitron", sans-serif; font-size: 0.74rem; font-weight: 700;
+        letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; color: var(--muted);
+        border-radius: 999px; border: 1px solid transparent; position: relative;
+        transition: color 0.2s ease, text-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
       }
-      .hero-cover {
-        position: relative; z-index: 1;
-        width: min(400px, calc(100% - 2.2rem));
-        margin: 0 auto 2.2rem;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 10px;
-        background: linear-gradient(180deg, rgba(20,17,11,0.9), rgba(10,8,5,0.9));
-        box-shadow: 0 30px 80px rgba(0,0,0,0.65), 0 0 0 1px rgba(0,0,0,0.6), 0 0 60px rgba(212,175,55,0.12);
+      .main-nav a:hover, .main-nav a:focus-visible {
+        color: var(--cyan); border-color: var(--line);
+        background: rgba(0, 212, 255, 0.07);
+        text-shadow: 0 0 12px rgba(0, 212, 255, 0.9), 0 0 30px rgba(168, 85, 247, 0.5);
       }
-      .hero-cover img { width: 100%; height: auto; border-radius: 8px; display: block; }
-      .hero-scan {
-        position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5;
-        background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,0.14) 3px 4px);
-      }
-      .hero-inner {
-        position: relative; z-index: 1;
-        text-align: center;
-        padding: 2.2rem 1.1rem 1.8rem;
-        max-width: 900px; margin: 0 auto; width: 100%;
-      }
-      .hero-label {
-        display: inline-block;
-        border: 1px solid var(--line);
-        color: var(--gold-bright);
-        padding: 0.35rem 1rem;
-        border-radius: 999px;
-        font-size: 0.82rem;
-        letter-spacing: 0.32em;
-        text-transform: uppercase;
-        background: rgba(7,6,5,0.55);
-        backdrop-filter: blur(4px);
-      }
-      .hero h1 {
-        font-size: clamp(3.6rem, 15vw, 9rem);
-        font-weight: 900;
-        line-height: 0.98;
-        margin: 0 0 0.35rem;
-        letter-spacing: 0.03em;
-        text-shadow: 0 6px 40px rgba(0,0,0,0.6);
-      }
-      .hero-artist {
-        font-family: "Cinzel", serif;
-        font-size: clamp(1.25rem, 4.6vw, 2rem);
-        font-weight: 700;
-        letter-spacing: 0.42em;
-        text-indent: 0.42em;
-        color: var(--cream);
-        margin: 0.2rem 0 0.8rem;
-      }
-      .hero-lines { color: var(--cream); font-size: clamp(1rem, 3.4vw, 1.2rem); font-style: italic; opacity: 0.92; }
-      .hero-lines span { color: var(--gold-bright); font-style: normal; margin: 0 0.45em; }
-      .hero-cta { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-top: 1.6rem; }
+
+      /* ---------- BUTTONS ---------- */
       .btn {
         display: inline-flex; align-items: center; gap: 0.55rem;
-        min-height: 52px; padding: 0.8rem 1.9rem;
-        border-radius: 999px;
-        font-family: "Barlow", sans-serif; font-weight: 700; font-size: 1.02rem;
-        letter-spacing: 0.06em; text-transform: uppercase;
+        min-height: 52px; padding: 0.8rem 1.9rem; border-radius: 999px;
+        font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.92rem;
+        letter-spacing: 0.14em; text-transform: uppercase;
         text-decoration: none; cursor: pointer; border: 1px solid transparent;
-        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.2s ease, border-color 0.2s ease;
       }
-      .btn-gold {
-        background: linear-gradient(160deg, var(--gold-bright), var(--gold) 55%, var(--gold-deep));
-        color: #171204;
-        box-shadow: 0 8px 30px rgba(212,175,55,0.35);
+      .btn-neon {
+        background: linear-gradient(120deg, var(--blue), var(--violet) 60%, var(--purple));
+        color: #ffffff;
+        box-shadow: 0 0 22px rgba(0, 212, 255, 0.45), 0 0 46px rgba(124, 58, 237, 0.30), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
       }
-      .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(212,175,55,0.5); }
+      .btn-neon:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(0, 212, 255, 0.75), 0 0 70px rgba(168, 85, 247, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.4); }
       .btn-ghost {
-        background: rgba(7,6,5,0.5); color: var(--cream);
-        border-color: var(--line); backdrop-filter: blur(4px);
+        background: rgba(10, 12, 30, 0.5); color: var(--text);
+        border-color: var(--line); backdrop-filter: blur(6px);
+        box-shadow: inset 0 0 18px rgba(0, 212, 255, 0.06);
       }
-      .btn-ghost:hover { border-color: var(--gold); transform: translateY(-2px); }
-      .hero-meta { margin-top: 1.3rem; color: var(--muted); font-size: 0.95rem; letter-spacing: 0.14em; text-transform: uppercase; }
-      .hero-meta b { color: var(--gold-bright); font-weight: 600; }
+      .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); box-shadow: 0 0 24px rgba(0, 212, 255, 0.35); }
 
+      /* ---------- HERO ---------- */
+      .hero {
+        position: relative; min-height: 100svh;
+        display: flex; flex-direction: column; justify-content: flex-start;
+        overflow: hidden; isolation: isolate;
+      }
+      .hero-floor {
+        position: absolute; left: -25%; right: -25%; bottom: -6%; height: 46%; z-index: -1;
+        background:
+          repeating-linear-gradient(0deg, rgba(0, 212, 255, 0.16) 0 1px, transparent 1px 44px),
+          repeating-linear-gradient(90deg, rgba(0, 212, 255, 0.13) 0 1px, transparent 1px 44px);
+        transform: perspective(420px) rotateX(64deg);
+        transform-origin: bottom;
+        -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%);
+        mask-image: linear-gradient(180deg, transparent, #000 45%);
+        animation: floorMove 3.2s linear infinite;
+      }
+      @keyframes floorMove { to { background-position: 0 44px, 0 0; } }
+      .hero-shade {
+        position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        background: linear-gradient(180deg, rgba(3, 3, 9, 0.55) 0%, transparent 30%, transparent 62%, var(--black) 100%);
+      }
+      .float-note { position: absolute; z-index: 0; pointer-events: none; opacity: 0.55; animation: floaty 7s ease-in-out infinite; }
+      .float-note svg { display: block; filter: drop-shadow(0 0 10px currentColor); }
+      @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-22px) rotate(7deg); } }
+      .hero-inner {
+        position: relative; z-index: 1; text-align: center;
+        padding: 2.4rem 1.1rem 1.8rem; max-width: 900px; margin: 0 auto; width: 100%;
+      }
+      .hero-inner > * { animation: riseIn 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+      .hero-inner > *:nth-child(2) { animation-delay: 0.12s; }
+      .hero-inner > *:nth-child(3) { animation-delay: 0.24s; }
+      .hero-inner > *:nth-child(4) { animation-delay: 0.36s; }
+      .hero-inner > *:nth-child(5) { animation-delay: 0.48s; }
+      @keyframes riseIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+      .hero h1 {
+        font-size: clamp(3.4rem, 14.5vw, 8.6rem); font-weight: 900;
+        line-height: 0.98; margin: 0 0 0.3rem; letter-spacing: 0.04em;
+      }
+      .hero-artist {
+        font-family: "Orbitron", sans-serif;
+        font-size: clamp(1.05rem, 4.2vw, 1.8rem); font-weight: 700;
+        letter-spacing: 0.44em; text-indent: 0.44em; color: var(--text);
+        margin: 0.2rem 0 0.8rem; text-shadow: 0 0 18px rgba(0, 212, 255, 0.55);
+      }
+      .hero-lines { color: var(--text); font-size: clamp(1.02rem, 3.4vw, 1.22rem); font-style: italic; opacity: 0.92; }
+      .hero-lines span { color: var(--cyan); font-style: normal; margin: 0 0.45em; text-shadow: 0 0 10px rgba(0, 212, 255, 0.8); }
+      .hero-cta { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-top: 1.6rem; }
+      .hero-eq { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 30px; margin-top: 1.7rem; }
+      .hero-eq i { width: 5px; border-radius: 3px; background: linear-gradient(180deg, var(--cyan), var(--purple));
+        box-shadow: 0 0 10px rgba(0, 212, 255, 0.6); animation: eqDance 1.1s ease-in-out infinite; }
+      .hero-eq i:nth-child(3n) { animation-duration: 0.8s; } .hero-eq i:nth-child(4n) { animation-duration: 1.4s; }
+      .hero-eq i:nth-child(5n) { animation-duration: 0.95s; } .hero-eq i:nth-child(7n) { animation-duration: 1.25s; }
+      @keyframes eqDance { 0%, 100% { height: 6px; } 50% { height: 28px; } }
+      .hero-meta { margin-top: 1.1rem; color: var(--muted); font-size: 0.98rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
+      .hero-meta b { color: var(--cyan); font-weight: 700; }
+
+      .hero-cover {
+        position: relative; z-index: 1;
+        width: min(400px, calc(100% - 2.2rem)); margin: 0 auto 2.2rem;
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 10px;
+        background: linear-gradient(180deg, rgba(18, 20, 44, 0.85), rgba(6, 6, 18, 0.9));
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 44px rgba(0, 212, 255, 0.28), 0 0 90px rgba(124, 58, 237, 0.30);
+        animation: coverFloat 6.5s ease-in-out infinite;
+        transform-style: preserve-3d; will-change: transform;
+      }
+      @keyframes coverFloat { 0%, 100% { margin-top: 0; } 50% { margin-top: -10px; } }
+      .hero-cover img { width: 100%; height: auto; border-radius: 10px; display: block; }
       .hero-film { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; width: calc(100% - 2.2rem); padding-bottom: 3rem; }
       .film-frame {
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 10px;
-        background: linear-gradient(180deg, rgba(20,17,11,0.9), rgba(10,8,5,0.9));
-        box-shadow: 0 30px 80px rgba(0,0,0,0.65), 0 0 0 1px rgba(0,0,0,0.6), 0 0 60px rgba(212,175,55,0.10);
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 10px;
+        background: linear-gradient(180deg, rgba(18, 20, 44, 0.85), rgba(6, 6, 18, 0.92));
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 212, 255, 0.16), 0 0 80px rgba(124, 58, 237, 0.18);
       }
-      .film-frame video { width: 100%; border-radius: 8px; display: block; background: #000; aspect-ratio: 16/9; }
-      .film-caption { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0.3rem 0.1rem; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase; }
-      .film-caption b { color: var(--gold-bright); font-weight: 600; }
+      .film-frame video { width: 100%; border-radius: 10px; display: block; background: #000; aspect-ratio: 16/9; }
+      .film-caption { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0.3rem 0.1rem; color: var(--muted); font-size: 0.88rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; }
+      .film-caption b { color: var(--cyan); font-weight: 700; }
 
       /* ---------- ALBUM / TRACKLIST ---------- */
       .album-grid { display: grid; gap: 2rem; align-items: start; }
       @media (min-width: 900px) { .album-grid { grid-template-columns: 400px 1fr; } }
       .cover-card {
         border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-        background: var(--panel);
-        box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 50px rgba(212,175,55,0.08);
+        background: var(--glass-2);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 212, 255, 0.14), 0 0 70px rgba(124, 58, 237, 0.16);
+        transform-style: preserve-3d; will-change: transform;
       }
       .cover-card img { width: 100%; }
       .cover-card .cover-info { padding: 1.1rem 1.2rem 1.25rem; }
-      .cover-info h3 { font-family: "Cinzel", serif; font-size: 1.5rem; margin: 0 0 0.2rem; letter-spacing: 0.05em; }
-      .cover-info p { margin: 0.15rem 0; color: var(--muted); font-size: 0.97rem; }
+      .cover-info h3 { font-family: "Orbitron", sans-serif; font-size: 1.45rem; margin: 0 0 0.2rem; letter-spacing: 0.06em; }
+      .cover-info p { margin: 0.15rem 0; color: var(--muted); font-size: 1rem; }
       .cover-info .btn { margin-top: 0.9rem; width: 100%; justify-content: center; }
 
-      .tracklist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; background: var(--coal); }
+      .viz-frame {
+        border: 1px solid var(--line-soft); border-radius: var(--radius);
+        background: var(--glass-2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        padding: 0.9rem 1rem 0.7rem; margin-bottom: 1.1rem;
+        box-shadow: inset 0 0 30px rgba(0, 212, 255, 0.05), 0 14px 40px rgba(0, 0, 0, 0.45);
+      }
+      .viz-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.4rem 1rem; margin-bottom: 0.45rem; flex-wrap: wrap; }
+      .viz-head .viz-title { font-family: "Orbitron", sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cyan); text-shadow: 0 0 12px rgba(0, 212, 255, 0.6); }
+      .viz-head .viz-now { color: var(--muted); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .viz-head .viz-now b { color: var(--magenta); font-weight: 700; }
+      #viz { display: block; width: 100%; height: 74px; }
+
+      .tracklist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; background: var(--glass-2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
       .track {
         display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.9rem;
         padding: 0.65rem 0.9rem;
-        border-bottom: 1px solid rgba(212,175,55,0.08);
-        position: relative;
+        border-bottom: 1px solid rgba(0, 212, 255, 0.08);
+        position: relative; transition: background 0.2s ease, box-shadow 0.2s ease;
       }
       .track:last-child { border-bottom: none; }
-      .track:hover { background: rgba(212,175,55,0.045); }
-      .track.playing { background: rgba(212,175,55,0.09); }
-      .track-num { font-family: "Cinzel", serif; color: var(--gold); font-weight: 700; width: 1.7rem; text-align: right; font-size: 1.02rem; }
+      .track:hover { background: rgba(0, 212, 255, 0.06); }
+      .track.playing { background: linear-gradient(90deg, rgba(0, 212, 255, 0.13), rgba(168, 85, 247, 0.13)); box-shadow: inset 3px 0 0 var(--blue), inset 0 0 24px rgba(0, 212, 255, 0.08); }
+      .track-num { font-family: "Orbitron", sans-serif; color: var(--blue); font-weight: 700; width: 1.7rem; text-align: right; font-size: 0.98rem; text-shadow: 0 0 10px rgba(0, 212, 255, 0.5); }
       .track-main { min-width: 0; }
-      .track-title { font-weight: 600; font-size: 1.05rem; }
+      .track-title { font-weight: 600; font-size: 1.08rem; }
       @media (min-width: 560px) { .track-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
-      .track-sub { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-      .tag-single { color: #171204; background: linear-gradient(160deg, var(--gold-bright), var(--gold)); border-radius: 4px; padding: 0.05rem 0.45rem; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.12em; white-space: nowrap; }
-      .track-progress { position: absolute; left: 0; bottom: 0; height: 2px; width: 0%; background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright)); transition: width 0.2s linear; }
+      .track-sub { color: var(--muted); font-size: 0.84rem; letter-spacing: 0.08em; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-weight: 600; }
+      .tag-single { color: #ffffff; background: linear-gradient(120deg, var(--blue), var(--purple)); border-radius: 4px; padding: 0.08rem 0.45rem; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.12em; white-space: nowrap; box-shadow: 0 0 12px rgba(0, 212, 255, 0.5); }
+      .track-progress { position: absolute; left: 0; bottom: 0; height: 2px; width: 0%; background: linear-gradient(90deg, var(--blue), var(--purple), var(--magenta)); box-shadow: 0 0 10px rgba(0, 212, 255, 0.7); transition: width 0.2s linear; }
       .play-btn {
         width: 46px; height: 46px; min-height: 46px; border-radius: 50%;
-        border: 1px solid var(--line); background: var(--panel-2); color: var(--gold-bright);
+        border: 1px solid var(--line); background: rgba(16, 18, 40, 0.85); color: var(--cyan);
         display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none;
-        transition: background 0.15s ease, transform 0.15s ease;
+        transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.2s ease;
       }
-      .play-btn:hover { background: #26200f; transform: scale(1.06); }
+      .play-btn:hover { background: rgba(0, 212, 255, 0.14); transform: scale(1.08); box-shadow: 0 0 18px rgba(0, 212, 255, 0.55); }
       .play-btn svg { width: 18px; height: 18px; fill: currentColor; }
+      .track.playing .play-btn { box-shadow: 0 0 20px rgba(168, 85, 247, 0.65); color: var(--magenta); border-color: var(--line-purple); }
       .eq { display: none; align-items: flex-end; gap: 2px; height: 12px; }
-      .eq i { width: 3px; background: var(--gold-bright); animation: eqb 0.7s ease-in-out infinite; }
+      .eq i { width: 3px; background: var(--cyan); box-shadow: 0 0 6px rgba(0, 212, 255, 0.8); animation: eqb 0.7s ease-in-out infinite; }
       .eq i:nth-child(2) { animation-delay: 0.18s; } .eq i:nth-child(3) { animation-delay: 0.36s; }
       @keyframes eqb { 0%, 100% { height: 4px; } 50% { height: 12px; } }
       .track.playing .eq { display: inline-flex; }
-      .preview-note { color: var(--muted); font-size: 0.92rem; margin-top: 0.9rem; text-align: center; }
+      .preview-note { color: var(--muted); font-size: 0.95rem; margin-top: 0.9rem; text-align: center; }
 
       /* ---------- VIDEOS ---------- */
       .video-grid { display: grid; gap: 1.6rem; }
       @media (min-width: 900px) { .video-grid { grid-template-columns: 1fr 300px; align-items: start; } }
       .phone-frame {
-        border: 1px solid var(--line); border-radius: 26px; padding: 10px;
-        background: linear-gradient(180deg, #171410, #0a0805);
-        box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+        border: 1px solid var(--line-purple); border-radius: 26px; padding: 10px;
+        background: linear-gradient(180deg, #141228, #06060f);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 36px rgba(168, 85, 247, 0.25);
         max-width: 320px; margin: 0 auto; width: 100%;
       }
       .phone-frame video { width: 100%; border-radius: 18px; display: block; background: #000; aspect-ratio: 9/16; }
-      .video-label { text-align: center; color: var(--muted); letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.82rem; margin-top: 0.8rem; }
-      .video-label b { color: var(--gold-bright); font-weight: 600; }
+      .video-label { text-align: center; color: var(--muted); letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.85rem; margin-top: 0.8rem; font-weight: 600; }
+      .video-label b { color: var(--cyan); font-weight: 700; }
 
       /* ---------- SINGLES ---------- */
       .singles-grid { display: grid; gap: 1.6rem; }
       @media (min-width: 700px) { .singles-grid { grid-template-columns: 1fr 1fr; } }
-      .single-card { border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; background: var(--panel); transition: transform 0.2s ease, border-color 0.2s ease; }
-      .single-card:hover { transform: translateY(-4px); border-color: var(--line); }
-      .single-card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+      .single-card { border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; background: var(--glass-2); transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+      .single-card:hover { transform: translateY(-5px); border-color: var(--line); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 34px rgba(0, 212, 255, 0.25), 0 0 60px rgba(124, 58, 237, 0.18); }
+      .single-card img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.5s ease; }
+      .single-card:hover img { transform: scale(1.04); }
       .single-info { padding: 1rem 1.2rem 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-      .single-info h3 { font-family: "Cinzel", serif; margin: 0; font-size: 1.25rem; letter-spacing: 0.03em; }
-      .single-info p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.92rem; }
+      .single-info h3 { font-family: "Orbitron", sans-serif; margin: 0; font-size: 1.12rem; letter-spacing: 0.04em; }
+      .single-info p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.95rem; }
       .mini-play {
         width: 48px; height: 48px; min-height: 48px; border-radius: 50%; flex: none;
-        border: 1px solid var(--line); background: var(--panel-2); color: var(--gold-bright);
+        border: 1px solid var(--line); background: rgba(16, 18, 40, 0.85); color: var(--cyan);
         display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none;
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
       }
+      .mini-play:hover { box-shadow: 0 0 20px rgba(0, 212, 255, 0.6); transform: scale(1.07); }
       .mini-play svg { width: 18px; height: 18px; fill: currentColor; }
 
       /* ---------- STORY ---------- */
       .story-wrap { max-width: 760px; margin: 0 auto; }
-      .story-wrap p { font-size: 1.12rem; color: #e9dfc6; }
-      .story-wrap p.lede { font-size: 1.3rem; line-height: 1.5; }
+      .story-wrap p { font-size: 1.14rem; color: #dcecfb; }
+      .story-wrap p.lede { font-size: 1.32rem; line-height: 1.5; }
       .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin: 2rem 0; }
       @media (min-width: 700px) { .pillars { grid-template-columns: repeat(4, 1fr); } }
       .pillar {
-        border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--panel);
+        border: 1px solid var(--line-soft); border-radius: var(--radius);
+        background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
         text-align: center; padding: 1.3rem 0.6rem 1.1rem;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
       }
-      .pillar .crown { color: var(--gold); font-size: 1.15rem; }
-      .pillar h3 { font-family: "Cinzel", serif; margin: 0.35rem 0 0; font-size: 1.08rem; letter-spacing: 0.1em; }
-      .order-line { text-align: center; font-family: "Cinzel", serif; font-size: clamp(1.05rem, 3.6vw, 1.4rem); letter-spacing: 0.06em; color: var(--cream); }
-      .order-line b { color: var(--gold-bright); font-weight: 700; }
+      .pillar:hover { border-color: var(--line); box-shadow: 0 0 26px rgba(0, 212, 255, 0.22); transform: translateY(-3px); }
+      .pillar .crown { color: var(--cyan); font-size: 1.15rem; text-shadow: 0 0 12px rgba(0, 212, 255, 0.8); }
+      .pillar h3 { font-family: "Orbitron", sans-serif; margin: 0.35rem 0 0; font-size: 1rem; letter-spacing: 0.12em; }
+      .order-line { text-align: center; font-family: "Orbitron", sans-serif; font-size: clamp(1rem, 3.4vw, 1.3rem); letter-spacing: 0.05em; color: var(--text); }
+      .order-line b { color: var(--cyan); font-weight: 700; text-shadow: 0 0 12px rgba(0, 212, 255, 0.6); }
       blockquote.creed {
         margin: 2.2rem auto 0; text-align: center; border: none; padding: 0;
-        font-family: "Cinzel", serif; font-size: clamp(1.25rem, 4.5vw, 1.8rem); line-height: 1.45; color: var(--cream);
+        font-family: "Orbitron", sans-serif; font-weight: 600; font-size: clamp(1.15rem, 4.2vw, 1.65rem); line-height: 1.5; color: var(--text);
       }
-      blockquote.creed em { color: var(--gold-bright); }
+      blockquote.creed em { color: var(--magenta); font-style: normal; text-shadow: 0 0 14px rgba(232, 121, 249, 0.55); }
 
       /* ---------- GALLERY ---------- */
       .gallery-grid { display: grid; gap: 1.6rem; align-items: start; }
       @media (min-width: 800px) { .gallery-grid { grid-template-columns: 1.5fr 1fr; } }
-      figure.shot { margin: 0; border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
-      figure.shot img { width: 100%; }
-      figure.shot figcaption { padding: 0.85rem 1.1rem; color: var(--muted); font-size: 0.92rem; letter-spacing: 0.06em; }
-      figure.shot figcaption b { color: var(--gold-bright); font-weight: 600; }
+      figure.shot { margin: 0; border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; background: var(--glass-2); transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+      figure.shot:hover { border-color: var(--line); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 212, 255, 0.2); }
+      figure.shot img { width: 100%; transition: transform 0.5s ease; }
+      figure.shot:hover img { transform: scale(1.03); }
+      figure.shot figcaption { padding: 0.85rem 1.1rem; color: var(--muted); font-size: 0.95rem; letter-spacing: 0.05em; }
+      figure.shot figcaption b { color: var(--cyan); font-weight: 700; }
 
       /* ---------- RADIO ---------- */
       .radio-band {
         position: relative;
         border: 1px solid var(--line); border-radius: 20px;
         background:
-          radial-gradient(90% 160% at 50% -20%, rgba(212,175,55,0.18), transparent 55%),
-          linear-gradient(160deg, var(--panel-2), var(--coal));
+          radial-gradient(90% 160% at 50% -20%, rgba(0, 212, 255, 0.20), transparent 55%),
+          radial-gradient(70% 120% at 85% 120%, rgba(168, 85, 247, 0.18), transparent 55%),
+          linear-gradient(160deg, rgba(20, 22, 48, 0.85), rgba(6, 6, 18, 0.92));
         padding: clamp(2rem, 6vw, 3.4rem) clamp(1.4rem, 5vw, 3rem);
-        text-align: center;
-        overflow: hidden;
+        text-align: center; overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 44px rgba(0, 212, 255, 0.14);
       }
       .radio-band::before, .radio-band::after {
         content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
-        border: 1px solid rgba(212,175,55,0.16); pointer-events: none;
+        border: 1px solid rgba(0, 212, 255, 0.22); pointer-events: none;
+        animation: ringPulse 3.6s ease-in-out infinite;
       }
       .radio-band::before { top: -110px; left: -80px; }
-      .radio-band::after { bottom: -110px; right: -80px; }
-      .radio-band h2 { font-size: clamp(2rem, 6.5vw, 3.4rem); margin: 0 0 0.3rem; }
+      .radio-band::after { bottom: -110px; right: -80px; animation-delay: 1.4s; border-color: rgba(168, 85, 247, 0.25); }
+      @keyframes ringPulse { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.14); opacity: 1; } }
+      .radio-band h2 { font-size: clamp(1.8rem, 6.2vw, 3.1rem); margin: 0 0 0.3rem; }
       .radio-band .radio-sub {
-        font-family: "Cinzel", serif; font-size: clamp(1rem, 3.4vw, 1.3rem);
-        letter-spacing: 0.14em; color: var(--cream); margin: 0.2rem 0 0;
+        font-family: "Orbitron", sans-serif; font-size: clamp(0.95rem, 3.2vw, 1.2rem);
+        letter-spacing: 0.14em; color: var(--text); margin: 0.2rem 0 0;
       }
-      .radio-band .radio-sub b { color: var(--gold-bright); font-weight: 700; }
-      .radio-band p.radio-copy { color: var(--muted); max-width: 520px; margin: 0.9rem auto 0; }
+      .radio-band .radio-sub b { color: var(--cyan); font-weight: 700; }
+      .radio-band p.radio-copy { color: var(--muted); max-width: 520px; margin: 0.9rem auto 0; font-size: 1.06rem; }
       .radio-band .btn { margin-top: 1.6rem; }
 
       /* ---------- BUY + SCAN ---------- */
       .buy-band {
         border: 1px solid var(--line); border-radius: 20px;
         background:
-          radial-gradient(90% 140% at 15% 0%, rgba(212,175,55,0.14), transparent 55%),
-          linear-gradient(160deg, var(--panel-2), var(--coal));
+          radial-gradient(90% 140% at 15% 0%, rgba(0, 212, 255, 0.16), transparent 55%),
+          radial-gradient(70% 120% at 95% 110%, rgba(168, 85, 247, 0.14), transparent 55%),
+          linear-gradient(160deg, rgba(20, 22, 48, 0.85), rgba(6, 6, 18, 0.92));
         padding: clamp(1.6rem, 5vw, 3rem);
         display: grid; gap: 2rem; align-items: center;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 212, 255, 0.10);
       }
       @media (min-width: 860px) { .buy-band { grid-template-columns: 220px 1fr auto; } }
-      .buy-band img { border-radius: 10px; box-shadow: 0 18px 44px rgba(0,0,0,0.6); width: 220px; margin: 0 auto; }
+      .buy-band img { border-radius: 10px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 26px rgba(0, 212, 255, 0.2); width: 220px; margin: 0 auto; }
       .buy-copy h2 { margin-bottom: 0.3rem; }
-      .buy-copy p { color: var(--muted); margin: 0.3rem 0; max-width: 480px; }
-      .buy-copy .label-line { color: var(--gold-bright); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.85rem; }
+      .buy-copy p { color: var(--muted); margin: 0.3rem 0; max-width: 480px; font-size: 1.05rem; }
+      .buy-copy .label-line { color: var(--cyan); letter-spacing: 0.24em; text-transform: uppercase; font-size: 0.86rem; font-weight: 700; font-family: "Orbitron", sans-serif; }
 
       .scan-grid { display: grid; gap: 1.6rem; margin-top: 1.6rem; }
       @media (min-width: 800px) { .scan-grid { grid-template-columns: 1fr 1fr; } }
-      .scan-card { border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--panel); padding: 1.4rem; text-align: center; }
-      .scan-card h3 { font-family: "Cinzel", serif; margin: 0 0 0.4rem; font-size: 1.2rem; letter-spacing: 0.05em; }
-      .scan-card p { color: var(--muted); margin: 0.3rem auto 0; max-width: 340px; font-size: 0.97rem; }
+      .scan-card { border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--glass-2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 1.4rem; text-align: center; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+      .scan-card:hover { border-color: var(--line); box-shadow: 0 0 30px rgba(0, 212, 255, 0.16); }
+      .scan-card h3 { font-family: "Orbitron", sans-serif; margin: 0 0 0.4rem; font-size: 1.12rem; letter-spacing: 0.06em; }
+      .scan-card p { color: var(--muted); margin: 0.3rem auto 0; max-width: 340px; font-size: 1rem; }
       .scan-card img { margin: 1rem auto 0; border-radius: 10px; max-width: 300px; width: 100%; }
-      .scan-card img.qr-img { background: #fff; padding: 14px; max-width: 264px; border: 1px solid var(--line); box-shadow: 0 14px 36px rgba(0,0,0,0.5); }
-      .scan-card .short-link { font-family: "Cinzel", serif; font-weight: 700; font-size: 1.18rem; letter-spacing: 0.08em; color: var(--gold-bright); margin-top: 0.75rem; }
-      .qr-frame {
-        position: relative; width: 220px; height: 220px; margin: 1.1rem auto 0.4rem;
-        display: flex; align-items: center; justify-content: center;
-        color: var(--muted); font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; padding: 1rem;
-      }
-      .qr-frame::before, .qr-frame::after,
-      .qr-frame .c::before, .qr-frame .c::after {
-        content: ""; position: absolute; width: 34px; height: 34px; border: 3px solid var(--gold);
-      }
-      .qr-frame::before { top: 0; left: 0; border-right: none; border-bottom: none; border-top-left-radius: 10px; }
-      .qr-frame::after { top: 0; right: 0; border-left: none; border-bottom: none; border-top-right-radius: 10px; }
-      .qr-frame .c::before { bottom: 0; left: 0; border-right: none; border-top: none; border-bottom-left-radius: 10px; }
-      .qr-frame .c::after { bottom: 0; right: 0; border-left: none; border-top: none; border-bottom-right-radius: 10px; }
-      .qr-frame .scanline { position: absolute; left: 12%; right: 12%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-bright), transparent); animation: scanmove 3.2s ease-in-out infinite; opacity: 0.8; }
-      @keyframes scanmove { 0%, 100% { top: 16%; } 50% { top: 82%; } }
+      .scan-card img.qr-img { background: #fff; padding: 14px; max-width: 264px; border: 1px solid var(--line); box-shadow: 0 0 26px rgba(0, 212, 255, 0.25), 0 14px 36px rgba(0, 0, 0, 0.5); }
+      .scan-card .short-link { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.05em; color: var(--cyan); margin-top: 0.75rem; text-shadow: 0 0 12px rgba(0, 212, 255, 0.5); overflow-wrap: anywhere; }
 
       /* ---------- FOLLOW ---------- */
       .follow-grid { display: grid; gap: 0.9rem; }
       @media (min-width: 700px) { .follow-grid { grid-template-columns: repeat(3, 1fr); } }
       @media (min-width: 1020px) { .follow-grid { grid-template-columns: repeat(5, 1fr); } }
       .follow-card {
-        border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--panel);
-        padding: 1.2rem 1rem 1.05rem; text-align: center; color: var(--cream); text-decoration: none;
+        border: 1px solid var(--line-soft); border-radius: var(--radius);
+        background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        padding: 1.2rem 1rem 1.05rem; text-align: center; color: var(--text); text-decoration: none;
         display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-height: 118px; justify-content: center;
       }
-      a.follow-card { transition: transform 0.18s ease, border-color 0.18s ease; }
-      a.follow-card:hover { transform: translateY(-3px); border-color: var(--gold); }
-      .follow-card .plat { font-family: "Cinzel", serif; font-weight: 700; font-size: 1.12rem; letter-spacing: 0.06em; color: var(--gold-bright); }
-      .follow-card .handle { color: var(--muted); font-size: 0.94rem; }
+      a.follow-card { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+      a.follow-card:hover { transform: translateY(-4px); border-color: var(--cyan); box-shadow: 0 0 26px rgba(0, 212, 255, 0.3), 0 14px 30px rgba(0, 0, 0, 0.45); }
+      .follow-card .plat { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.06em; color: var(--cyan); }
+      .follow-card .handle { color: var(--muted); font-size: 0.97rem; }
 
       /* ---------- FOOTER ---------- */
-      footer { border-top: 1px solid var(--line-soft); background: var(--coal); padding: 3rem 1.1rem 2.4rem; text-align: center; }
-      footer .f-name { font-family: "Cinzel", serif; font-size: 1.6rem; font-weight: 900; letter-spacing: 0.05em; }
-      footer p { color: var(--muted); margin: 0.5rem auto; max-width: 520px; font-size: 0.97rem; }
+      footer { border-top: 1px solid var(--line-soft); background: rgba(4, 4, 12, 0.9); padding: 3rem 1.1rem 2.4rem; text-align: center; position: relative; }
+      footer .f-name { font-family: "Orbitron", sans-serif; font-size: 1.45rem; font-weight: 900; letter-spacing: 0.06em; }
+      footer p { color: var(--muted); margin: 0.5rem auto; max-width: 520px; font-size: 1rem; }
+      footer a { color: var(--cyan); }
       .social-row { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin: 1.4rem 0 0.4rem; }
       .chip {
         display: inline-flex; align-items: center; min-height: 40px; padding: 0.45rem 1.05rem;
-        border: 1px solid var(--line-soft); border-radius: 999px; color: var(--cream);
-        text-decoration: none; font-size: 0.94rem; background: var(--panel);
+        border: 1px solid var(--line-soft); border-radius: 999px; color: var(--text);
+        text-decoration: none; font-size: 0.97rem; background: var(--glass);
       }
-      a.chip:hover { border-color: var(--gold); color: var(--gold-bright); }
-      .chip b { color: var(--gold-bright); font-weight: 600; margin-right: 0.4rem; }
-      .fineprint { font-size: 0.85rem; color: #8d8168; margin-top: 1.6rem; }
+      a.chip { transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease; }
+      a.chip:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 18px rgba(0, 212, 255, 0.3); }
+      .chip b { color: var(--cyan); font-weight: 700; margin-right: 0.4rem; }
+      .fineprint { font-size: 0.88rem; color: #7186a0; margin-top: 1.6rem; }
 
-      .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      /* ---------- REVEAL ---------- */
+      .reveal { opacity: 0; transform: translateY(26px) scale(0.985); transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.3, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1); }
       .reveal.in { opacity: 1; transform: none; }
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .gold-text, .qr-frame .scanline, .eq i { animation: none; }
+        #loader { display: none; }
+        .gold-text, .beam, .bg-grid, .hero-floor, .float-note, .hero-cover, .hero-eq i,
+        .radio-band::before, .radio-band::after, .eq i, #loader .loader-word, #loader .loader-bar i { animation: none; }
+        .hero-inner > * { animation: none; }
         .reveal { opacity: 1; transform: none; transition: none; }
       }
     </style>
   </head>
   <body>
+
+    <!-- Animated background layers -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-fx" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="beam beam-a"></div>
+      <div class="beam beam-b"></div>
+    </div>
+    <div class="bg-pulse" aria-hidden="true"></div>
+
+    <!-- Loading overlay -->
+    <div id="loader" aria-hidden="true">
+      <div class="loader-word">TEN BOY</div>
+      <div class="loader-bar"><i></i></div>
+      <div class="loader-sub">Loading the future</div>
+    </div>
 
     <!-- ============ LABEL BAR — TEN BOY RECORDS, top of the page ============ -->
     <div class="label-bar" role="banner">
@@ -414,28 +539,46 @@
       <div class="label-rule" aria-hidden="true"></div>
     </div>
 
+    <!-- ============ NAV ============ -->
+    <nav class="main-nav" aria-label="Site sections">
+      <ul>
+        <li><a href="#album">Album</a></li>
+        <li><a href="#videos">Films</a></li>
+        <li><a href="#singles">Singles</a></li>
+        <li><a href="#story">My Story</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#radio">Radio</a></li>
+        <li><a href="#buy">Buy</a></li>
+        <li><a href="#follow">Follow</a></li>
+      </ul>
+    </nav>
+
     <!-- ============ HERO ============ -->
     <header class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-floor" aria-hidden="true"></div>
       <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-scan" aria-hidden="true"></div>
+      <span class="float-note" style="top:12%;left:6%;color:#00d4ff;" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>
+      <span class="float-note" style="top:20%;right:7%;color:#a855f7;animation-delay:1.2s;" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>
+      <span class="float-note" style="top:46%;left:3.5%;color:#e879f9;animation-delay:2.1s;" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>
+      <span class="float-note" style="top:52%;right:4%;color:#5ff2ff;animation-delay:0.6s;" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>
       <div class="hero-inner">
-        <h1><span class="gold-text">TEN BOY</span></h1>
+        <h1><span class="chrome-text">TEN BOY</span></h1>
         <p class="hero-artist">TOMMY G DOUBLE G</p>
         <p class="hero-lines">&ldquo;Real Friends Never Die&rdquo;<span>&bull;</span>&ldquo;Same Block, Different Heights&rdquo;</p>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="#album">▶&ensp;Listen</a>
+          <a class="btn btn-neon" href="#album">▶&ensp;Listen</a>
           <a class="btn btn-ghost" href="https://music.amazon.ca/albums/B0HMNC27TD" target="_blank" rel="noopener">Buy the Album</a>
         </div>
+        <div class="hero-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <p class="hero-meta">The new album &middot; <b>Out now</b> &middot; November 26, 2026 &middot; Brooklyn, NY</p>
       </div>
-      <figure class="hero-cover">
-        <img src="a-d2625c8fad.jpg" alt="Ten Boy album cover, shown in full — Tommy G Double G in a black patterned hoodie and sunglasses at night in Brooklyn, the Brooklyn Bridge lit up behind him, with his name in gold lettering and a crown at the top" width="1254" height="1254" />
+      <figure class="hero-cover" id="hero-cover" style="margin-left:auto;margin-right:auto;">
+        <img src="ten-boy-cover.jpg" alt="Ten Boy album cover, shown in full — Tommy G Double G in a black patterned hoodie and sunglasses at night in Brooklyn, the Brooklyn Bridge lit up behind him, with his name in gold lettering and a crown at the top" width="1254" height="1254" />
       </figure>
       <div class="hero-film">
         <div class="film-frame">
-          <video controls preload="metadata" poster="a-d2625c8fad.jpg" playsinline>
-            <source src="a-4ab78b18ef.mp4" type="video/mp4" />
+          <video controls preload="metadata" poster="ten-boy-cover.jpg" playsinline>
+            <source src="ten-boy-promo.mp4" type="video/mp4" />
             Your browser cannot play this video.
           </video>
           <div class="film-caption"><span><b>Now Showing</b></span><span>The Official Promo Film</span></div>
@@ -446,22 +589,29 @@
     <!-- ============ THE ALBUM ============ -->
     <section class="section" id="album">
       <div class="section-head reveal">
-        <h2><span class="gold-text">THE ALBUM</span></h2>
+        <h2><span class="neon-text">THE ALBUM</span></h2>
         <p>Ten tracks. Real streets, real stories — press play on any song for a 30-second preview.</p>
         <div class="rule"></div>
       </div>
       <div class="album-grid">
-        <div class="cover-card reveal">
-          <img src="a-d2625c8fad.jpg" alt="Ten Boy album cover — Tommy G Double G in a black patterned hoodie and sunglasses at night in Brooklyn, the Brooklyn Bridge lit up behind him" />
+        <div class="cover-card reveal" id="cover-card">
+          <img src="ten-boy-cover.jpg" alt="Ten Boy album cover — Tommy G Double G in a black patterned hoodie and sunglasses at night in Brooklyn, the Brooklyn Bridge lit up behind him" />
           <div class="cover-info">
             <h3>TEN BOY</h3>
             <p>Tommy G Double G &middot; Hip-Hop / R&amp;B</p>
             <p>Released November 26, 2026 &middot; Ten Boy Records</p>
             <p>Brooklyn &middot; Family &middot; Loyalty</p>
-            <a class="btn btn-gold" href="https://open.spotify.com/album/4ZeXsv3jr1qiOINm6al1lr" target="_blank" rel="noopener">Stream on Spotify</a>
+            <a class="btn btn-neon" href="https://open.spotify.com/album/4ZeXsv3jr1qiOINm6al1lr" target="_blank" rel="noopener">Stream on Spotify</a>
           </div>
         </div>
         <div class="reveal">
+          <div class="viz-frame">
+            <div class="viz-head">
+              <span class="viz-title">Sound Visualizer</span>
+              <span class="viz-now" id="viz-now">Press play — the waves move with the music</span>
+            </div>
+            <canvas id="viz" aria-hidden="true"></canvas>
+          </div>
           <ol class="tracklist" id="tracklist"></ol>
           <p class="preview-note">Previews are 30 seconds each. Hear the full album on Spotify or own it below.</p>
         </div>
@@ -471,15 +621,15 @@
     <!-- ============ VIDEOS ============ -->
     <section class="section" id="videos">
       <div class="section-head reveal">
-        <h2><span class="gold-text">THE FILMS</span></h2>
+        <h2><span class="neon-text">THE FILMS</span></h2>
         <p>Movie-style promos shot for the Ten Boy era.</p>
         <div class="rule"></div>
       </div>
       <div class="video-grid">
         <div class="reveal">
           <div class="film-frame">
-            <video controls preload="metadata" poster="a-d2625c8fad.jpg" playsinline>
-              <source src="a-4ab78b18ef.mp4" type="video/mp4" />
+            <video controls preload="metadata" poster="ten-boy-cover.jpg" playsinline>
+              <source src="ten-boy-promo.mp4" type="video/mp4" />
               Your browser cannot play this video.
             </video>
           </div>
@@ -487,8 +637,8 @@
         </div>
         <div class="reveal">
           <div class="phone-frame">
-            <video controls preload="metadata" poster="a-d8d669f49a.jpg" playsinline>
-              <source src="a-6660d9019f.mp4" type="video/mp4" />
+            <video controls preload="metadata" poster="working-man-cover.jpg" playsinline>
+              <source src="double-g-vertical-promo.mp4" type="video/mp4" />
               Your browser cannot play this video.
             </video>
           </div>
@@ -500,12 +650,12 @@
     <!-- ============ SINGLES ============ -->
     <section class="section" id="singles">
       <div class="section-head reveal">
-        <h2><span class="gold-text">THE SINGLES</span></h2>
+        <h2><span class="neon-text">THE SINGLES</span></h2>
         <div class="rule"></div>
       </div>
       <div class="singles-grid">
         <article class="single-card reveal">
-          <img src="a-d8d669f49a.jpg" alt="Working Man single cover — Tommy G in a colorful patterned hoodie on a Brooklyn street, Faith Family Loyalty Respect signs beside the Brooklyn Bridge" />
+          <img src="working-man-cover.jpg" alt="Working Man single cover — Tommy G in a colorful patterned hoodie on a Brooklyn street, Faith Family Loyalty Respect signs beside the Brooklyn Bridge" />
           <div class="single-info">
             <div>
               <h3>Working Man</h3>
@@ -517,7 +667,7 @@
           </div>
         </article>
         <article class="single-card reveal">
-          <img src="a-dc3af39eca.jpg" alt="East New York Nights single cover — Tommy G Double G in a black hoodie at night with the Brooklyn sign and Brooklyn Bridge behind him" />
+          <img src="east-new-york-nights-cover.jpg" alt="East New York Nights single cover — Tommy G Double G in a black hoodie at night with the Brooklyn sign and Brooklyn Bridge behind him" />
           <div class="single-info">
             <div>
               <h3>East New York Nights</h3>
@@ -534,7 +684,7 @@
     <!-- ============ MY STORY ============ -->
     <section class="section" id="story">
       <div class="section-head reveal">
-        <h2><span class="gold-text">MY STORY</span></h2>
+        <h2><span class="neon-text">MY STORY</span></h2>
         <div class="rule"></div>
       </div>
       <div class="story-wrap reveal">
@@ -554,16 +704,16 @@
     <!-- ============ GALLERY ============ -->
     <section class="section" id="gallery">
       <div class="section-head reveal">
-        <h2><span class="gold-text">ON THE STREETS</span></h2>
+        <h2><span class="neon-text">ON THE STREETS</span></h2>
         <div class="rule"></div>
       </div>
       <div class="gallery-grid">
         <figure class="shot reveal">
-          <img src="a-81f5bec72f.jpg" alt="Ten Boy release poster — the album cover beside the full ten-song tracklist and the November 26 release date" loading="lazy" />
+          <img src="release-poster.jpg" alt="Ten Boy release poster — the album cover beside the full ten-song tracklist and the November 26 release date" loading="lazy" />
           <figcaption><b>The official release poster</b> — the full tracklist, November 26.</figcaption>
         </figure>
         <figure class="shot reveal">
-          <img src="a-aac6acc5e1.jpg" alt="A billboard at sunset announcing the new East New York Nights release, now available on Spotify, Apple Music and YouTube" loading="lazy" />
+          <img src="billboard.jpg" alt="A billboard at sunset announcing the new East New York Nights release, now available on Spotify, Apple Music and YouTube" loading="lazy" />
           <figcaption><b>Up on a billboard</b> — East New York Nights, announced to the whole sky.</figcaption>
         </figure>
       </div>
@@ -572,37 +722,37 @@
     <!-- ============ TEN BOY G RADIO ============ -->
     <section class="section" id="radio">
       <div class="radio-band reveal">
-        <h2><span class="gold-text">TEN BOY G RADIO</span></h2>
+        <h2><span class="neon-text">TEN BOY G RADIO</span></h2>
         <p class="radio-sub">The G stands for <b>Global</b> &bull; ONE WORLD. ONE SOUND.</p>
         <p class="radio-copy">The station built on the Ten Boy sound — streaming worldwide, around the clock. Press play and ride with the movement.</p>
-        <a class="btn btn-gold" href="https://TenBoyGRadio.github.io/" target="_blank" rel="noopener">▶&ensp;Listen</a>
+        <a class="btn btn-neon" href="https://TenBoyGRadio.github.io/" target="_blank" rel="noopener">▶&ensp;Listen</a>
       </div>
     </section>
 
     <!-- ============ BUY + SCAN ============ -->
     <section class="section" id="buy">
       <div class="buy-band reveal">
-        <img src="a-d2625c8fad.jpg" alt="Ten Boy album cover" />
+        <img src="ten-boy-cover.jpg" alt="Ten Boy album cover" />
         <div class="buy-copy">
           <p class="label-line">Own it forever</p>
-          <h2><span class="gold-text">BUY THE ALBUM</span></h2>
+          <h2><span class="neon-text">BUY THE ALBUM</span></h2>
           <p>Buy the <b>Ten Boy</b> album on Amazon Music — all ten tracks, yours to keep, straight from Ten Boy Records.</p>
           <p>Streaming is everywhere. Owning it supports the artist directly.</p>
         </div>
-        <a class="btn btn-gold" href="https://music.amazon.ca/albums/B0HMNC27TD" target="_blank" rel="noopener">Buy Ten Boy</a>
+        <a class="btn btn-neon" href="https://music.amazon.ca/albums/B0HMNC27TD" target="_blank" rel="noopener">Buy Ten Boy</a>
       </div>
 
       <div class="scan-grid">
         <div class="scan-card reveal">
           <h3>SCAN &amp; LISTEN</h3>
           <p>Open the Spotify app, tap search, then the camera — and scan this code to go straight to &ldquo;Double G.&rdquo;</p>
-          <img src="a-7aa2820c46.jpg" alt="Gold Spotify scan card for the song Double G — Tommy G smiling in a white shirt and Yankees cap, with the Spotify scan code below" loading="lazy" />
+          <img src="spotify-scan-card.jpg" alt="Gold Spotify scan card for the song Double G — Tommy G smiling in a white shirt and Yankees cap, with the Spotify scan code below" loading="lazy" />
         </div>
         <div class="scan-card reveal">
           <h3>SCAN TO VISIT</h3>
-          <p>Point your phone camera at the code and land right here on the official site — or just type the short address:</p>
-          <img class="qr-img" src="a-f3e700ad8c.png" alt="QR code for TenBoyRecords.github.io — scan it with your phone camera to open the official Tommy G Double G website" loading="lazy" />
-          <p class="short-link">TenBoyRecords.github.io</p>
+          <p>Point your phone camera at the code and land right here on the official site — or just type the address:</p>
+          <img class="qr-img" src="qr-code.png" alt="QR code for TenBoyRecords.github.io — scan it with your phone camera to open the official Tommy G Double G website" loading="lazy" />
+          <p class="short-link">https://TenBoyRecords.github.io/</p>
           <p>Post it anywhere — every scan comes straight to the music.</p>
         </div>
       </div>
@@ -611,7 +761,7 @@
     <!-- ============ FOLLOW ============ -->
     <section class="section" id="follow">
       <div class="section-head reveal">
-        <h2><span class="gold-text">FOLLOW THE MOVEMENT</span></h2>
+        <h2><span class="neon-text">FOLLOW THE MOVEMENT</span></h2>
         <p>Same black-and-gold look on every platform — and every post leads right back here, to the music.</p>
         <div class="rule"></div>
       </div>
@@ -636,7 +786,7 @@
 
     <!-- ============ FOOTER ============ -->
     <footer>
-      <div class="f-name"><span class="gold-text">TOMMY G DOUBLE G</span></div>
+      <div class="f-name"><span class="neon-text">TOMMY G DOUBLE G</span></div>
       <p>Bookings, features &amp; business: <a href="mailto:dgtommyg10@gmail.com">dgtommyg10@gmail.com</a></p>
       <div class="social-row">
         <a class="chip" href="https://open.spotify.com/album/4ZeXsv3jr1qiOINm6al1lr" target="_blank" rel="noopener"><b>Spotify</b> Ten Boy — the album</a>
@@ -650,17 +800,28 @@
     </footer>
 
     <script>
+      var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- Loader dismissal ---------- */
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          var l = document.getElementById("loader");
+          if (l) { l.classList.add("done"); setTimeout(function () { l.remove(); }, 700); }
+        }, 1100);
+      });
+
+      /* ---------- Track player ---------- */
       var TRACKS = [
-        { n: 1,  title: "Double G (Tommy G)",               src: "a-8bea786841.mp4" },
-        { n: 2,  title: "From the Streets to a Father's Home", src: "a-79cdc0ba11.mp4" },
-        { n: 3,  title: "God Never Left Me",                src: "a-311a44d977.mp4" },
-        { n: 4,  title: "Ten Boys One Stairwell",           src: "a-dccc3a3072.mp4" },
-        { n: 5,  title: "Working Man",                      src: "a-049b5c60ce.mp4" },
-        { n: 6,  title: "Brooklyn to the Island",           src: "a-c8cccd57b9.mp4" },
-        { n: 7,  title: "Happy You Made It",                src: "a-80e51f503a.mp4" },
-        { n: 8,  title: "Ten Boy From Brooklyn",            src: "a-25077ef1ef.mp4", lead: true },
-        { n: 9,  title: "Proud of You",                     src: "a-5e80333892.mp4" },
-        { n: 10, title: "Last Supper",                      src: "a-81acaa87e8.mp4" }
+        { n: 1,  title: "Double G (Tommy G)",               src: "track-01-double-g.m4a" },
+        { n: 2,  title: "From the Streets to a Father's Home", src: "track-02-from-the-streets.m4a" },
+        { n: 3,  title: "God Never Left Me",                src: "track-03-god-never-left-me.m4a" },
+        { n: 4,  title: "Ten Boys One Stairwell",           src: "track-04-ten-boys-one-stairwell.m4a" },
+        { n: 5,  title: "Working Man",                      src: "track-05-working-man.m4a" },
+        { n: 6,  title: "Brooklyn to the Island",           src: "track-06-brooklyn-to-the-island.m4a" },
+        { n: 7,  title: "Happy You Made It",                src: "track-07-happy-you-made-it.m4a" },
+        { n: 8,  title: "Ten Boy From Brooklyn",            src: "track-08-ten-boy-from-brooklyn.m4a", lead: true },
+        { n: 9,  title: "Proud of You",                     src: "track-09-proud-of-you.m4a" },
+        { n: 10, title: "Last Supper",                      src: "track-10-last-supper.m4a" }
       ];
       var PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
       var PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 1.5h4v13h-4zM9.5 1.5h4v13h-4z"/></svg>';
@@ -670,6 +831,8 @@
       audio.preload = "none";
       var current = -1;
       var rows = [];
+      var vizNow = document.getElementById("viz-now");
+      var vizDefault = vizNow ? vizNow.textContent : "";
 
       TRACKS.forEach(function (t, i) {
         var li = document.createElement("li");
@@ -706,12 +869,15 @@
           current = i;
           audio.src = TRACKS[i].src;
         }
+        hookAudio();
         audio.play();
       }
       audio.addEventListener("play", function () {
         if (current < 0) return;
         rows[current].classList.add("playing");
         setIcon(current, true);
+        if (vizNow) vizNow.innerHTML = "Now playing: <b></b>";
+        if (vizNow) vizNow.querySelector("b").textContent = TRACKS[current].title;
       });
       audio.addEventListener("pause", function () {
         if (current < 0) return;
@@ -725,18 +891,168 @@
       });
       audio.addEventListener("ended", function () {
         if (current >= 0) { resetRow(current); current = -1; }
+        if (vizNow) vizNow.textContent = vizDefault;
       });
 
-      // Working Man card jumps to its track in the album player.
+      /* ---------- Web Audio: analyser for visualizer + reactive background ---------- */
+      var actx = null, analyser = null, freqData = null;
+      function hookAudio() {
+        if (actx) { if (actx.state === "suspended") actx.resume(); return; }
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          actx = new AC();
+          analyser = actx.createAnalyser();
+          analyser.fftSize = 256;
+          analyser.smoothingTimeConstant = 0.78;
+          var srcNode = actx.createMediaElementSource(audio);
+          srcNode.connect(analyser);
+          analyser.connect(actx.destination);
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+        } catch (e) { actx = null; analyser = null; }
+      }
+
+      /* ---------- Visualizer + background particles ---------- */
+      var viz = document.getElementById("viz");
+      var bgc = document.getElementById("bg-canvas");
+      var vizCtx = viz ? viz.getContext("2d") : null;
+      var bgCtx = bgc ? bgc.getContext("2d") : null;
+      var particles = [];
+      var level = 0, phase = 0;
+
+      function sizeCanvases() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (viz && vizCtx) {
+          viz.width = viz.clientWidth * dpr;
+          viz.height = 74 * dpr;
+          vizCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        if (bgc && bgCtx) {
+          bgc.width = document.documentElement.clientWidth;
+          bgc.height = document.documentElement.clientHeight;
+        }
+      }
+      function seedParticles() {
+        particles = [];
+        var vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+        var count = Math.min(90, Math.max(36, Math.floor(vw / 16)));
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * vw,
+            y: Math.random() * vh,
+            r: Math.random() * 1.8 + 0.5,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.22 - 0.06,
+            hue: Math.random() < 0.62 ? "0,212,255" : (Math.random() < 0.5 ? "168,85,247" : "232,121,249")
+          });
+        }
+      }
+      sizeCanvases(); seedParticles();
+      window.addEventListener("resize", function () { sizeCanvases(); seedParticles(); });
+
+      function drawFrame() {
+        phase += 0.016;
+        /* --- audio level --- */
+        var target = 0;
+        if (analyser && freqData && current >= 0 && !audio.paused) {
+          analyser.getByteFrequencyData(freqData);
+          var sum = 0, n = Math.min(48, freqData.length);
+          for (var i = 0; i < n; i++) sum += freqData[i];
+          target = Math.min(1, (sum / n) / 190);
+        }
+        level += (target - level) * 0.14;
+        document.documentElement.style.setProperty("--pulse", level.toFixed(3));
+
+        /* --- visualizer bars --- */
+        if (vizCtx && viz) {
+          var W = viz.clientWidth, H = 74;
+          vizCtx.clearRect(0, 0, W, H);
+          var bars = 56, bw = W / bars;
+          for (var b = 0; b < bars; b++) {
+            var v;
+            if (analyser && freqData && current >= 0 && !audio.paused) {
+              var idx = Math.floor(Math.pow(b / bars, 1.25) * freqData.length * 0.72);
+              v = freqData[idx] / 255;
+            } else {
+              v = 0.16 + 0.13 * (0.5 + 0.5 * Math.sin(phase * 2.1 + b * 0.42)) + 0.05 * Math.sin(phase * 3.7 + b * 0.9);
+            }
+            var h = Math.max(3, v * (H - 8));
+            var grad = vizCtx.createLinearGradient(0, H - h, 0, H);
+            grad.addColorStop(0, "#5ff2ff");
+            grad.addColorStop(0.55, "#00d4ff");
+            grad.addColorStop(1, "#7c3aed");
+            vizCtx.fillStyle = grad;
+            vizCtx.shadowColor = "rgba(0,212,255,0.55)";
+            vizCtx.shadowBlur = 7;
+            var x = b * bw + bw * 0.18, w = bw * 0.64, y = H - h;
+            vizCtx.beginPath();
+            if (vizCtx.roundRect) vizCtx.roundRect(x, y, w, h, 3); else vizCtx.rect(x, y, w, h);
+            vizCtx.fill();
+          }
+          vizCtx.shadowBlur = 0;
+        }
+
+        /* --- particle field --- */
+        if (bgCtx && bgc) {
+          var BW = bgc.width, BH = bgc.height;
+          bgCtx.clearRect(0, 0, BW, BH);
+          var speed = 1 + level * 2.6;
+          for (var p = 0; p < particles.length; p++) {
+            var pt = particles[p];
+            pt.x += pt.vx * speed; pt.y += pt.vy * speed;
+            if (pt.x < -6) pt.x = BW + 6; if (pt.x > BW + 6) pt.x = -6;
+            if (pt.y < -6) pt.y = BH + 6; if (pt.y > BH + 6) pt.y = -6;
+            var tw = 0.55 + 0.45 * Math.sin(phase * 2 + p * 1.7);
+            bgCtx.beginPath();
+            bgCtx.arc(pt.x, pt.y, pt.r + level * 1.6, 0, Math.PI * 2);
+            bgCtx.fillStyle = "rgba(" + pt.hue + "," + (0.34 * tw + level * 0.3).toFixed(3) + ")";
+            bgCtx.shadowColor = "rgba(" + pt.hue + ",0.8)";
+            bgCtx.shadowBlur = 6 + level * 14;
+            bgCtx.fill();
+          }
+          bgCtx.shadowBlur = 0;
+        }
+        if (!REDUCED) requestAnimationFrame(drawFrame);
+      }
+      if (REDUCED) {
+        /* single static frame, no motion */
+        drawFrame();
+      } else {
+        requestAnimationFrame(drawFrame);
+      }
+
+      /* ---------- 3D tilt on the album covers ---------- */
+      function addTilt(el, maxDeg) {
+        if (!el || REDUCED) return;
+        if (window.matchMedia && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        var raf = null;
+        el.addEventListener("mousemove", function (e) {
+          var r = el.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - 0.5;
+          var py = (e.clientY - r.top) / r.height - 0.5;
+          if (raf) cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(function () {
+            el.style.transform = "perspective(900px) rotateY(" + (px * maxDeg).toFixed(2) + "deg) rotateX(" + (-py * maxDeg).toFixed(2) + "deg)";
+          });
+        });
+        el.addEventListener("mouseleave", function () {
+          if (raf) cancelAnimationFrame(raf);
+          el.style.transform = "";
+        });
+      }
+      addTilt(document.getElementById("hero-cover"), 7);
+      addTilt(document.getElementById("cover-card"), 6);
+
+      /* ---------- Working Man card jumps to its track ---------- */
       document.querySelectorAll("[data-goto-track]").forEach(function (el) {
         el.addEventListener("click", function () {
           var idx = parseInt(el.getAttribute("data-goto-track"), 10) - 1;
-          document.getElementById("album").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("album").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
           setTimeout(function () { if (current !== idx || audio.paused) toggle(idx); }, 450);
         });
       });
 
-      // Pause previews when a video starts.
+      /* ---------- Pause previews when a video starts ---------- */
       document.querySelectorAll("video").forEach(function (v) {
         v.addEventListener("play", function () {
           if (!audio.paused) audio.pause();
@@ -744,10 +1060,10 @@
         });
       });
 
-      // Reveal on scroll — with a hard fallback so nothing ever stays hidden.
+      /* ---------- Reveal on scroll — with a hard fallback ---------- */
       var revealEls = document.querySelectorAll(".reveal");
       function revealAll() { revealEls.forEach(function (el) { el.classList.add("in"); }); }
-      if ("IntersectionObserver" in window) {
+      if ("IntersectionObserver" in window && !REDUCED) {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
             if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
